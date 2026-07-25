@@ -176,8 +176,7 @@
       // جلب الرسائل من قاعدة البيانات السحابية JSONBin
         async function loadMessages() {
             try {
-                const response = await 
-// الكود الجديد لإرسال البيانات بأمان عبر السيرفر الخفي
+                const response = await
 fetch('/api/update-data', {
   method: 'POST',
   headers: {
@@ -193,8 +192,7 @@ fetch('/api/update-data', {
 .catch(error => console.error("حدث خطأ أثناء الإرسال:", error));
 
 
-                const resData = await response.json();
-                const messages = resData.record || [];
+                
    
                 // تحديث الواجهة فقط إذا كان هناك رسائل جديدة لتقليل المعالجة واستهلاك الطاقة
                 if (messages.length !== localMessagesCount) {

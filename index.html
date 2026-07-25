@@ -173,16 +173,29 @@
             loadMessages(); // إعادة تحديث الألوان حسب الهوية الجديدة
         }
 
-        // جلب الرسائل من قاعدة البيانات السحابية JSONBin
+      // جلب الرسائل من قاعدة البيانات السحابية JSONBin
         async function loadMessages() {
             try {
-                const response = await fetch(`${URL_API}/latest`, {
-                    method: 'GET',
-                    headers: { 'X-Master-Key': API_KEY }
-                });
+                const response = await 
+// الكود الجديد لإرسال البيانات بأمان عبر السيرفر الخفي
+fetch('/api/update-data', {
+  method: 'POST',
+  headers: {
+    'Content-Type': 'application/json'
+  },
+  body: JSON.stringify(بيانات_الرسالة_الخاصة_بموقعك) 
+})
+.then(res => res.json())
+.then(result => {
+  console.log("تم إرسال الرسالة وحفظها بأمان تام:", result);
+  alert("تم إرسال رسالتك بنجاح!");
+})
+.catch(error => console.error("حدث خطأ أثناء الإرسال:", error));
+
+
                 const resData = await response.json();
                 const messages = resData.record || [];
-
+   
                 // تحديث الواجهة فقط إذا كان هناك رسائل جديدة لتقليل المعالجة واستهلاك الطاقة
                 if (messages.length !== localMessagesCount) {
                     chatBox.innerHTML = "";
